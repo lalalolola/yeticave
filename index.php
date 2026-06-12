@@ -51,6 +51,22 @@ $lots = [
     ]
 ];
 
+/**
+ * Форматирует цену лота - разделяет пробелом разряды числа, добавляет знак рубля
+ * @param integer $priceNumber Цена лота
+ * @return string Как цена будет показываться в карточке
+ */
+
+function formatPrice($priceNumber) {
+    $priceNumber = ceil($priceNumber);
+
+    if($priceNumber > 1000) {
+        $priceNumber = number_format($priceNumber, 0, '.', ' ');
+    }
+
+    return $priceNumber . ' ₽';
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -123,8 +139,8 @@ $lots = [
                     <h3 class="lot__title"><a class="text-link" href="pages/lot.html"><?= $lot['title']; ?></a></h3>
                     <div class="lot__state">
                         <div class="lot__rate">
-                            <span class="lot__amount"><?= $lot['price']; ?></span>
-                            <span class="lot__cost">цена<b class="rub">р</b></span>
+                            <span class="lot__amount">Стартовая цена</span>
+                            <span class="lot__cost"><?= formatPrice(htmlspecialchars($lot['price'])); ?></span>
                         </div>
                         <div class="lot__timer timer">
                             12:23
