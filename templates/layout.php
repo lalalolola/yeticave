@@ -1,7 +1,7 @@
 <?php
-$is_auth = rand(0, 1);
+// $is_auth = rand(0, 1);
 
-$user_name = 'Милена';
+// $user_name = 'Милена';
 ?>
 
 <!DOCTYPE html>
