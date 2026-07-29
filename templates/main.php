@@ -27,8 +27,9 @@
                         <span class="lot__amount">Стартовая цена</span>
                         <span class="lot__cost"><?= formatPrice(htmlspecialchars($lot['price'])); ?></span>
                     </div>
-                    <div class="lot__timer timer">
-                        12:23
+                    <?php $res = getTimeEndCounter(htmlspecialchars($lot["end-date"])) ?>
+                    <div class="lot__timer timer <?php if ($res[0] < 1) : ?>timer--finishing<?php endif; ?>">
+                        <?= "$res[0]: $res[1]"; ?>
                     </div>
                 </div>
             </div>
